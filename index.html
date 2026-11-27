@@ -35,7 +35,8 @@
     <a class="stop-link" href="place.html"><span class="stop-link__t">la place du marché</span><span class="stop-link__d">7:45</span></a>
   </nav>
 
-  <h3 class="small">crédits</h3>
+  <details class="legal" id="credits">
+    <summary><h3 class="small">crédits</h3></summary>
   <div class="credits">
     <div><span class="k">Conception, création sonore &amp; écriture</span><span class="v">Konstantin Troitckii</span></div>
     <div><span class="k">Conception, création visuelle &amp; écriture</span><span class="v"><a class="ext" href="https://www.serialexperimentspolina.com/" target="_blank" rel="noopener">Polina Burushina</a></span></div>
@@ -45,6 +46,7 @@
     <div><span class="k">Avec le soutien de</span><span class="v">Mairie de Crouy-sur-Ourcq · ASBVO · Atelier Beau Geste</span></div>
     <div><span class="k">Contact</span><span class="v"><a href="mailto:accueil@baladesonore-crouysurourcq.fr">accueil@baladesonore-crouysurourcq.fr</a></span></div>
   </div>
+  </details>
 
   <details class="legal" id="mentions">
     <summary><h3 class="small">mentions légales</h3></summary>
@@ -56,8 +58,9 @@
 </main>
 
 <script>
-  // ouvrir les mentions légales quand on arrive par le lien « mentions légales »
-  if (location.hash === '#mentions') document.getElementById('mentions').open = true;
+  // ouvrir la section (crédits / mentions légales) quand on arrive par un lien #ancre
+  var t = document.getElementById(location.hash.slice(1));
+  if (t && t.tagName === 'DETAILS') t.open = true;
 </script>
 <script data-goatcounter="https://burushina.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
